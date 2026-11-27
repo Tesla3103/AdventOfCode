@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Advent of Code inputs
+input*.txt
+example*.txt
+puzzle*.txt
+
+# Credentials
+.env
+.session
