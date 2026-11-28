@@ -7,9 +7,9 @@ from time import perf_counter
 # CONFIGURATION
 # ==============================
 
-TEST_MODE = True
+TEST_MODE = False
 
-EXPECTED_PART_1 = None
+EXPECTED_PART_1 = 11
 EXPECTED_PART_2 = None
 
 
@@ -21,7 +21,7 @@ def read_input():
     filename = "example.txt" if TEST_MODE else "input.txt"
     return Path(__file__).with_name(filename).read_text(
         encoding="utf-8"
-    ).splitlines()
+    )
 
 
 # ==============================
@@ -29,8 +29,7 @@ def read_input():
 # ==============================
 
 def part1(data):
-    # Write your solution here
-    return None
+    return sum([len(set(x.replace('\n', ''))) for x in data.split('\n\n')])
 
 
 # ==============================
@@ -38,9 +37,11 @@ def part1(data):
 # ==============================
 
 def part2(data):
-    # Write your solution here
-    return None
-
+    counter = 0
+    groups = [x.split('\n') for x in data.split('\n\n')]
+    for group in groups:
+        counter += len(set(group[0]).intersection(*group[1:]))
+    return counter
 
 # ==============================
 # EXECUTION
@@ -70,5 +71,5 @@ if __name__ == "__main__":
     print("EXAMPLE INPUT" if TEST_MODE else "PUZZLE INPUT")
     print("=" * 35)
 
-    run_part(1, part1, data.copy(), EXPECTED_PART_1)
-    run_part(2, part2, data.copy(), EXPECTED_PART_2)
+    run_part(1, part1, data, EXPECTED_PART_1)
+    run_part(2, part2, data, EXPECTED_PART_2)
