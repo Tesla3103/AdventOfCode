@@ -7,9 +7,9 @@ from time import perf_counter
 # CONFIGURATION
 # ==============================
 
-TEST_MODE = True
+TEST_MODE = False
 
-EXPECTED_PART_1 = None
+EXPECTED_PART_1 = 16
 EXPECTED_PART_2 = None
 
 
@@ -24,13 +24,36 @@ def read_input():
     ).splitlines()
 
 
+def findShortest(line):
+ # determine minimal amount of characters)
+    chars = set(line)
+    chars.discard('?')
+    length = max(len(chars),1)
+    while True:
+        testSeq = ['?'] * length
+        # analyze string; if char found, fit in proper space if possible
+        for i in range(len(line)):
+            if line[i] != '?':
+                seqPos = i % length
+                # print(f"Found {line[i]} in {line}")
+                if testSeq[seqPos] == '?':
+                    testSeq[seqPos] = line[i]
+                elif testSeq[seqPos] == line[i]: pass
+                else:
+                    length += 1
+                    break
+        else:
+            break
+    return length
 # ==============================
 # PART 1
 # ==============================
 
 def part1(data):
-    # Write your solution here
-    return None
+    counter = 0
+    for line in data:
+        counter += findShortest(line)
+    return counter
 
 
 # ==============================
@@ -38,8 +61,7 @@ def part1(data):
 # ==============================
 
 def part2(data):
-    # Write your solution here
-    return None
+    return findShortest(''.join(data))
 
 
 # ==============================
