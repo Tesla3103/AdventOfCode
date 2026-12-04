@@ -1,16 +1,17 @@
 
 from pathlib import Path
 from time import perf_counter
+import re
 
 
 # ==============================
 # CONFIGURATION
 # ==============================
 
-TEST_MODE = True
+TEST_MODE = False
 
-EXPECTED_PART_1 = None
-EXPECTED_PART_2 = None
+EXPECTED_PART_1 = 5
+EXPECTED_PART_2 = 196
 
 
 # ==============================
@@ -29,17 +30,41 @@ def read_input():
 # ==============================
 
 def part1(data):
-    # Write your solution here
-    return None
-
+    pairs = []
+    for line in data:
+        trees = [match.start() for match in re.finditer('#', line)]
+        pairs.append([(trees[i], trees[j]) for i in range(len(trees)) for j in range(i + 1, len(trees))])
+    counter = 0
+    for i in range(len(pairs)):
+        for pair in pairs[i]:
+            ydiff = pair[1] - pair[0]
+            counter += 1 if i + ydiff < len(pairs) and pair in pairs[i+ydiff] else 0
+    return counter
 
 # ==============================
 # PART 2
 # ==============================
 
 def part2(data):
-    # Write your solution here
-    return None
+    height, width = len(data), len(data[0])
+    trees = []
+    for i in range(height):
+        coord = [match.start() for match in re.finditer('#', data[i])]
+        trees.extend([(i, x) for x in coord])
+    counter = 0
+    for i in range(len(trees)):
+        for j in range(i+1, len(trees)):
+            topLeft, topRight = trees[i], trees[j]
+            ydiff, xdiff = topRight[0] - topLeft[0], topRight[1] - topLeft[1]
+            # Determine if the resulting square would even be in range:
+            if topRight[0] + xdiff < height and topLeft[1] - ydiff >= 0:
+                # Build other corners
+                bottomRight, bottomLeft = (topRight[0] + xdiff, topRight[1] - ydiff), (topLeft[0] + xdiff, topLeft[1] - ydiff)
+                # counter += 1 if bottomRight in trees and bottomLeft in trees else 0
+                if bottomRight in trees and bottomLeft in trees:
+                    counter += 1
+                    # print(f"Square found at {topLeft}, {topRight}, {bottomLeft} and {bottomRight}")
+    return counter/2
 
 
 # ==============================
